@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unreal Engine 5 dialogue plugins compared: free and paid (December 2026)</title>
+<meta name="description" content="Ten dialogue plugins for Unreal Engine 5 side by side: licence, price, how you write, and which one fits your project. Five have free source code.">
+<link rel="canonical" href="https://funbydefault.github.io/dialogue-docs/compare.html">
+<meta property="og:title" content="Unreal Engine 5 dialogue plugins compared">
+<meta property="og:description" content="Free and paid dialogue plugins for Unreal Engine 5, and which one fits your project.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://funbydefault.github.io/dialogue-docs/compare.html">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#1b2230;--soft:#566074;--line:#d9dee8;--link:#4a2fb0;--note:#f3f1fb}
+@media(prefers-color-scheme:dark){:root{--bg:#14171e;--ink:#e8ebf2;--soft:#a9b2c3;--line:#333a48;--link:#b7a6ff;--note:#1f1d2d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:32px 20px 64px}h1{font-size:2rem;line-height:1.2;margin:0 0 12px}h2{margin:40px 0 10px;font-size:1.35rem}
+a{color:var(--link)}.soft{color:var(--soft)}.note{background:var(--note);border-radius:8px;padding:14px 18px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+li{margin:6px 0}
+@media(max-width:640px){table{min-width:0}thead{display:none}tbody th,tbody td{display:block;border:0;padding:2px 0}tbody tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}td[data-l]::before{content:attr(data-l) ": ";color:var(--soft)}}
+</style>
+</head>
+<body><main>
+<h1>Unreal Engine 5 dialogue plugins compared</h1>
+<p class="soft">Checked on 26 December 2026. Prices are Fab's lowest listed price without a sale, and they change.</p>
+<p class="note"><strong>Who wrote this:</strong> FunByDefault. We make one of the paid plugins below, Dialogue. Several of the others are free, and one of them may be all you need.</p>
+
+<h2>Short answer</h2>
+<ul>
+<li><strong>You can compile C++ and want free:</strong> start with Not Yet if you like a graph, or SUDS if you like writing in a text file.</li>
+<li><strong>You want a plugin many people have bought:</strong> Narrative Tales and Dialogue Plugin have the most Fab ratings here.</li>
+<li><strong>You need quests as well:</strong> look at Narrative Tales first.</li>
+<li><strong>You want a finished conversation window with text size, contrast and history for the player:</strong> look at ours, and read its limits below first.</li>
+</ul>
+
+<h2>Free source code</h2>
+<div class="wrap"><table>
+<thead><tr><th scope="col">Plugin</th><th scope="col">Licence</th><th scope="col">How you write</th><th scope="col">Good to know</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://github.com/NotYetGames/DlgSystem">Not Yet: Dialogue Plugin System</a></th><td data-l="Licence">MIT</td><td data-l="How you write">Graph editor</td><td data-l="Good to know">Lists Unreal 5.7 to 5.9. Its page names The Ascent among games that use it. The ready-built version on Fab costs $49.99.</td></tr>
+<tr><th scope="row"><a href="https://github.com/sinbad/SUDS">SUDS</a></th><td data-l="Licence">MIT</td><td data-l="How you write">Script in a text file</td><td data-l="Good to know">Choices, variables, events and localisation. SUDS Pro on Fab, $59.99, adds camera cuts and animation and needs no C++ project.</td></tr>
+<tr><th scope="row"><a href="https://github.com/GGgRain/Unreal-Joint">Joint</a></th><td data-l="Licence">MIT</td><td data-l="How you write">Graph of modular parts</td><td data-l="Good to know">A general framework. Dialogue comes from an extension such as <a href="https://github.com/GGgRain/Unreal-Joint-Native">Joint Native</a>. Lists Unreal 5.0 to 5.8.</td></tr>
+<tr><th scope="row"><a href="https://github.com/Mountea-Framework/MounteaDialogueSystem">Mountea Dialogue System</a></th><td data-l="Licence">MPL 2.0</td><td data-l="How you write">Graph editor</td><td data-l="Good to know">Checks the graph for mistakes. The table on its page goes up to Unreal 5.5.</td></tr>
+<tr><th scope="row"><a href="https://github.com/unraed/DialogueTree">Dialogue Tree</a></th><td data-l="Licence">MIT</td><td data-l="How you write">Graph editor</td><td data-l="Good to know">Also listed on Fab, which saves you building it. Its GitHub page lists Unreal 5.1 to 5.3, and the code there was last changed in October 2024. No multiplayer dialogue.</td></tr>
+</tbody></table></div>
+<p>With free source code you normally build the plugin yourself, in a C++ project, for your engine version.</p>
+
+<h2>Paid on Fab</h2>
+<div class="wrap"><table>
+<thead><tr><th scope="col">Plugin</th><th scope="col">From</th><th scope="col">Fab ratings</th><th scope="col">Good to know</th></tr></thead>
+<tbody>
+<tr><th scope="row">Narrative Tales</th><td data-l="From">$79.99</td><td data-l="Fab ratings">342</td><td data-l="Good to know">Node-based quests and dialogue, with saving and multiplayer. <a href="https://docs.narrativetools.io/tales/">Its guide</a></td></tr>
+<tr><th scope="row">Dialogue Plugin, by CodeSpartan</th><td data-l="From">$69.99</td><td data-l="Fab ratings">179</td><td data-l="Good to know">Node editor with voice, conditions and events. Its <a href="https://forums.unrealengine.com/t/dialogue-plugin/59871">forum thread</a> goes back to 2016</td></tr>
+<tr><th scope="row">Dialogue Builder</th><td data-l="From">$44.99</td><td data-l="Fab ratings">28</td><td data-l="Good to know">By Anchor Studio</td></tr>
+<tr><th scope="row"><a href="https://www.fab.com/listings/3dab3d58-9249-48a6-a039-ada7457c7e4e">Quillscript</a></th><td data-l="From">$39.99</td><td data-l="Fab ratings">31</td><td data-l="Good to know">You write a screenplay-style script in a text file. Can work with your save system</td></tr>
+<tr><th scope="row"><a href="https://www.fab.com/listings/822a7272-23b1-4ac1-95b0-e127d1afda70">Dialogue</a>, ours</th><td data-l="From">$34.99</td><td data-l="Fab ratings">None yet</td><td data-l="Good to know">Made with the help of AI tools, C++ source included. See below</td></tr>
+</tbody></table></div>
+<p>We have not tested the other plugins. What we say about them comes from their own pages.</p>
+
+<h2>What ours does, and what it doesn't</h2>
+<p>Dialogue stores a conversation as a tree of lines and replies. You edit it in Unreal, and replies can depend on tags, stats and counters.</p>
+<ul>
+<li><strong>For your players:</strong> a ready window with larger text, instant or gradual text, a solid background and a history of earlier lines.</li>
+<li><strong>For you:</strong> themes with a live preview, JSON import, checks that point at the broken line, and separate or shared progress for each player.</li>
+<li><strong>Not included:</strong> quests, voice recording, save slots or a visual node graph.</li>
+<li><strong>Not finished:</strong> our own multiplayer tests. Test that in your project before you rely on it.</li>
+<li><strong>Platform:</strong> 64-bit Windows.</li>
+</ul>
+<p><a href="https://funbydefault.github.io/dialogue-docs/">Read the guide</a> before you buy. It shows every step of the first conversation.</p>
+
+<h2>Five questions before you choose</h2>
+<ol>
+<li>Does it support your engine version today, and did the last one arrive quickly?</li>
+<li>Will writers work in a graph, a list or a text file?</li>
+<li>Can you change the look without rewriting the window?</li>
+<li>How are choices saved, and what happens to old saves when you edit a line?</li>
+<li>If your game is multiplayer, does the maker say which modes were tested?</li>
+</ol>
+<p class="soft">Something wrong or out of date? <a href="https://github.com/funbydefault/dialogue-docs/issues">Tell us</a> and we'll correct it.</p>
+</main></body></html>

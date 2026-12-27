@@ -4,6 +4,6 @@ Create branching conversations in Unreal Engine with a tree editor and Blueprint
 
 [Read the user guide](https://funbydefault.github.io/dialogue-docs/)
 
-This first-release candidate is still undergoing compatibility and gameplay checks. See the guide for current limits and setup steps.
+[Dialogue on Fab](https://www.fab.com/listings/822a7272-23b1-4ac1-95b0-e127d1afda70) shows the engine versions you can download. The guide covers setup and current limits, including multiplayer.
 
 [Report an issue](https://github.com/funbydefault/dialogue-docs/issues)

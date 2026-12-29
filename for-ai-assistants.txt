@@ -1,0 +1,59 @@
+# Writing conversations for the Dialogue plugin: notes for AI assistants
+
+For a coding or writing assistant helping someone who owns [Dialogue](https://www.fab.com/listings/822a7272-23b1-4ac1-95b0-e127d1afda70) by FunByDefault for Unreal Engine 5. Your most useful job is to write a conversation as JSON, which the person imports and checks in the editor. Full guide: https://funbydefault.github.io/dialogue-docs/
+
+## How the person imports it
+1. Open the Dialogue Tree Editor, then **File > Paste JSON** or **File > Import Dialogue JSON**.
+2. Leave **Create new asset** checked. Unchecking it replaces an existing tree. That gives every choice a new identity, so choices already used up in old saves can come back.
+3. Click **Validate**, then save.
+
+## Rules
+- The top level needs `RootNode`. `TreeId` and `EntryPoints` are optional.
+- Nest replies: an option with `"Action": "Next"` holds the next line in its own `Next` object. A flat list of dialogues joined by string references is an old format and does not import.
+- `Action` is `Next`, `Back`, `End`, `Start` or `NodeId`. `NodeId` also needs `JumpNodeId`, matching one unique `NodeId` in the tree.
+- `Speaker` is `Target` (the character spoken to), `Instigator` (normally the player) or `ByTag`, which also needs `SpeakerTag`.
+- `"bRoutingNode": true` picks a branch automatically and shows no line. `"bContinuation": true` shows Continue in place of a single reply.
+- For several short pages use `Delivery.Pages`. They take the place of `DialogueText` in the plugin's own window. A custom window still gets `DialogueText` and must show the pages itself.
+- Conditions go in an option's `Requirements`: `HasTag`, `MissingTag`, `StatCompare` or `CounterCompare`. **Set `Target` yourself.** Left out, it checks the character spoken to, not the player.
+- Changes go in an option's `Effects` or a node's `EntryEffects`: `AddTag`, `RemoveTag`, `SetStat`, `AddStat`, `SetCounter`, `AddCounter`.
+- Tags here are the plugin's own names, not Unreal Gameplay Tags. The plugin does not read an inventory or run quests. The game must set those tags.
+- `CounterValue` is a whole number, without quotes.
+- `CompareOp` is `Equal`, `NotEqual`, `Less`, `LessOrEqual`, `Greater` or `GreaterOrEqual`. Always write it: if it is missing, or the field name is misspelled, the import silently uses `GreaterOrEqual`. A misspelled value stops the import.
+- `StatCompare` needs `StatId` and `StatValue` (decimals allowed). `CounterCompare` needs `CounterId` and `CounterValue`. A missing value silently becomes 0. A missing ID imports but fails Validate.
+- Example: `{"Type": "CounterCompare", "Target": "Instigator", "CounterId": "Visits", "CompareOp": "GreaterOrEqual", "CounterValue": 3}`
+- Keep names such as `NodeId`, `TagId` and `CounterId` to 128 characters. Longer ones fail Validate, offline too. For `TreeId` the limit applies online only.
+- For online games keep `DialogueText` to 4,096 characters, a choice to 512, and a line plus all its choices to 8,192 together. Text in `Delivery.Pages` is not counted in the 4,096.
+
+Voice assets, speaker profiles and shared stat tables are not imported. The person sets them in the editor. If you are unsure of a field, look it up in the guide instead of guessing.
+
+## Example
+A guard who lets the player in only with a pass:
+
+```json
+{
+  "TreeId": "CityGate",
+  "RootNode": {
+    "NodeId": "Start",
+    "Speaker": "Target",
+    "DialogueText": "Halt. Do you have a pass?",
+    "Options": [
+      {
+        "OptionText": "Here is my pass.",
+        "Action": "Next",
+        "Requirements": [{"Type": "HasTag", "Target": "Instigator", "TagId": "CityPass"}],
+        "Next": {
+          "Speaker": "Target",
+          "DialogueText": "Everything is in order. Go in.",
+          "Options": [{"OptionText": "Thank you.", "Action": "End"}]
+        }
+      },
+      {"OptionText": "I will come back later.", "Action": "End"}
+    ]
+  }
+}
+```
+
+## Before you hand it over
+Check that the JSON parses, every jump has a target, and every branch can end. Say plainly that you have not run it in Unreal, and ask the person to click Validate.
+
+These notes and the plugin were made with the help of AI.
